@@ -7,7 +7,9 @@ name = "ai-job-hunter"
 version = "0.1.0"
 description = "Intelligent international job discovery and career intelligence platform."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.10,<3",
+]
 
 [project.optional-dependencies]
 dev = [

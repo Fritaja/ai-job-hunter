@@ -9,14 +9,36 @@ verification, job matching, and application tracking.
 
 The project is under active development.
 
-## Current Status
 
-- Python package initialized
-- Development environment configured
-- Package version management implemented
-- Automated testing configured
-- Code linting and formatting configured
-- Initial tests passing
+## Current Development Status
+
+The project currently includes:
+
+- Python package structure and dependency management
+- Pydantic-based domain data models
+- Standardized work mode and employment type classifications
+- Geographic restriction modeling
+- Custom field and model validators
+- JSON serialization and JSON Schema generation
+- Automated unit and model integration tests
+- Ruff linting and formatting
+
+## Test Results
+
+| Metric | Result |
+|---|---:|
+| Passing tests | 95 |
+| Failed tests | 0 |
+| Statement coverage | 100% |
+| Covered statements | 78 |
+
+## Technical Documentation
+
+- [Domain Data Model](docs/domain-model.md)
+
+## Next Milestone
+
+HTTPX integration and the first external job collector using the Greenhouse Job Board API.
 
 ## Requirements
 
@@ -48,6 +70,33 @@ from ai_job_hunter import get_version
 print(get_version())
 ```
 
+### Creating a Validated Job Listing
+
+```python
+from ai_job_hunter.models.job import Job
+
+job = Job.model_validate(
+    {
+        "source": "example",
+        "external_id": "12345",
+        "title": "Python Developer",
+        "company": "Example Company",
+        "url": "https://example.com/jobs/12345",
+        "work_mode": "remote",
+        "employment_type": "contract",
+        "geographic_eligibility": {
+            "scope": "restricted",
+            "allowed_countries": ["hr", "de", "si"],
+            "evidence": "Applicants must reside in Croatia, Germany, or Slovenia.",
+        },
+    }
+)
+
+print(job.model_dump_json(indent=2))
+```
+
+The example demonstrates structured data validation, country code normalization, geographic restrictions, and JSON serialization using synthetic job data.
+
 ## Development
 
 Run linting:
@@ -78,11 +127,20 @@ python -m pytest --cov=ai_job_hunter --cov-report=term-missing
 
 ```text
 ai-job-hunter/
+├── docs/
+│   └── domain-model.md
 ├── src/
 │   └── ai_job_hunter/
-│       └── __init__.py
+│       ├── __init__.py
+│       └── models/
+│           ├── __init__.py
+│           ├── enums.py
+│           ├── geography.py
+│           └── job.py
 ├── tests/
-│   └── test_package.py
+│   ├── test_package.py
+│   ├── test_job.py
+│   └── test_geography.py
 ├── .gitignore
 ├── pyproject.toml
 └── README.md
